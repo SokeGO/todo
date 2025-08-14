@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Modern To-Do Uygulaması</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TaskFlow">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tasks"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="tasks">
+                        <i class="fas fa-list-check"></i>
+                        <span>Görevler</span>
+                    </li>
+                    <li class="nav-item" data-view="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Raporlar</span>
+                    </li>
+                    <li class="nav-item" data-view="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Ayarlar</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <button id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                        <span>Karanlık Tema</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Görev ara..." id="searchInput">
+                    </div>
+                    <button class="add-task-btn" id="addTaskBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Görev</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboardView">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Toplam Görev</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Tamamlanan</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingTasks">0</h3>
+                            <p>Bekleyen</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon overdue">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="overdueTasks">0</h3>
+                            <p>Geciken</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-tasks">
+                        <h2>Son Görevler</h2>
+                        <div class="task-list" id="recentTasksList">
+                            <!-- Recent tasks will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks View -->
+            <div class="view" id="tasksView">
+                <div class="tasks-header">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">Tümü</button>
+                        <button class="filter-tab" data-filter="pending">Bekleyen</button>
+                        <button class="filter-tab" data-filter="completed">Tamamlanan</button>
+                        <button class="filter-tab" data-filter="overdue">Geciken</button>
+                    </div>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="created_at">Oluşturma Tarihi</option>
+                            <option value="due_date">Bitiş Tarihi</option>
+                            <option value="priority">Öncelik</option>
+                            <option value="title">Başlık</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="task-list" id="tasksList">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div class="view" id="reportsView">
+                <div class="reports-header">
+                    <h2>Görev Raporları</h2>
+                    <div class="date-range">
+                        <input type="date" id="startDate">
+                        <span>-</span>
+                        <input type="date" id="endDate">
+                        <button id="generateReport">Rapor Oluştur</button>
+                    </div>
+                </div>
+                <div class="reports-content">
+                    <div class="grouped-tasks" id="groupedTasks">
+                        <!-- Grouped tasks by date will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="view" id="settingsView">
+                <div class="settings-content">
+                    <h2>Ayarlar</h2>
+                    <div class="settings-section">
+                        <h3>Tema</h3>
+                        <div class="theme-options">
+                            <label class="theme-option">
+                                <input type="radio" name="theme" value="light" checked>
+                                <span>Açık Tema</span>
+                            </label>
+                            <label class="theme-option">
+                                <input type="radio" name="theme" value="dark">
+                                <span>Karanlık Tema</span>
+                            </label>
+                            <label class="theme-option">
+                                <input type="radio" name="theme" value="auto">
+                                <span>Sistem Teması</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Bildirimler</h3>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notificationsEnabled" checked>
+                            <span class="slider"></span>
+                            <span class="label">Bildirimler Açık</span>
+                        </label>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Supabase Bağlantısı</h3>
+                        <div class="form-group">
+                            <label for="supabaseUrl">Supabase URL</label>
+                            <input type="url" id="supabaseUrl" placeholder="https://your-project.supabase.co">
+                        </div>
+                        <div class="form-group">
+                            <label for="supabaseKey">Supabase Anon Key</label>
+                            <input type="password" id="supabaseKey" placeholder="Supabase anon key">
+                        </div>
+                        <button id="saveSettings" class="btn-primary">Ayarları Kaydet</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Yeni Görev</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Başlık *</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Açıklama</label>
+                        <textarea id="taskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskPriority">Öncelik</label>
+                            <select id="taskPriority">
+                                <option value="low">Düşük</option>
+                                <option value="medium" selected>Orta</option>
+                                <option value="high">Yüksek</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">Bitiş Tarihi</label>
+                            <input type="datetime-local" id="taskDueDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">Kategori</label>
+                        <input type="text" id="taskCategory" placeholder="İş, Kişisel, vb.">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal()">İptal</button>
+                <button type="button" class="btn-primary" onclick="saveTask()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
