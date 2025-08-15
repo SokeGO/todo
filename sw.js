@@ -1,7 +1,7 @@
 // TaskFlow Service Worker
 // Progressive Web App (PWA) desteği için
 
-const CACHE_NAME = 'taskflow-v1';
+const CACHE_NAME = 'taskflow-v2'; // Version artırıldı
 const urlsToCache = [
     '/',
     '/index.html',
